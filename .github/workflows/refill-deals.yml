@@ -1,0 +1,29 @@
+name: Refill Amazon deals queue
+
+on:
+  schedule:
+    - cron: "0 12 * * *"      # daily 12:00 UTC — 3h before the posting run
+  workflow_dispatch:
+
+concurrency:
+  group: homedeals-refill
+  cancel-in-progress: false
+
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      AMAZON_ACCESS_KEY: ${{ secrets.AMAZON_ACCESS_KEY }}
+      AMAZON_SECRET_KEY: ${{ secrets.AMAZON_SECRET_KEY }}
+      AMAZON_ASSOCIATE_TAG: nicdav09-20
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install httpx beautifulsoup4 psycopg2-binary
+      - name: Scrape fresh deals into the queue
+        run: python refill_deals.py
