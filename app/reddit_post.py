@@ -42,10 +42,8 @@ YT_URL = "https://www.youtube.com/@AmazonTrending-e4b"
 
 
 def _follow_comment_for(sub: str) -> str:
-    """Group follow-up comment, plus Instagram and YouTube lines on IG_SUBS."""
+    """Group follow-up comment plus YouTube line."""
     lines = [FOLLOW_COMMENT]
-    if sub.lower() in IG_SUBS:
-        lines.append(f"Follow us on Instagram for daily Amazon deals: {IG_URL}")
     lines.append(f"Subscribe for video reviews & 24/7 live deal streams: {YT_URL}")
     return "\n\n".join(lines)
 # Allow resubmitting the same URL (needed so the ConvertingDeals repost-fallback
